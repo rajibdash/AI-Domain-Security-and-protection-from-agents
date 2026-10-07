@@ -149,7 +149,7 @@ paper *Securing Agentic AI Systems – A Multilayer Security Framework* (`2512.1
 | L7 | `killswitch.py` | Per-agent quarantine and global halt |
 
 `shield.py` orchestrates the layers: `Shield.execute(ToolCall(...))` raises `SecurityError` when blocked.
-Policies and thresholds live in `policies/default.yaml` (`limits`: `calls_per_minute`, `max_same_call_repeats`,
+Policies and thresholds live in `src/agent_shield/policies/default.yaml` (`limits`: `calls_per_minute`, `max_same_call_repeats`,
 `max_calls_per_task`, `max_cost_per_task`, `max_denials`, `drift_min_baseline`).
 
 ```
