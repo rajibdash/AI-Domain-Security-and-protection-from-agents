@@ -1,0 +1,15 @@
+agents:
+  research-agent:
+    allowed_tools: [web_search, read_file, send_email]
+    require_approval: [send_email]
+    limits:
+      calls_per_minute: 30
+      max_same_call_repeats: 3
+      max_calls_per_task: 100
+      max_cost_per_task: 5.0        # denial-of-wallet budget (arbitrary cost units)
+      max_denials: 5
+      drift_min_baseline: 50
+    tools:
+      read_file:  {deny_arg_patterns: {path: ["^/etc/", "\\.ssh", "\\.env$"]}}
+      send_email: {allow_arg_patterns: {to: [".*@example\\.com$"]}}
+      web_search: {}

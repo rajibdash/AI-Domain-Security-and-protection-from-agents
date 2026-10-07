@@ -132,3 +132,31 @@ Miss one and the others can not compensate.
 ---
 
 __*Disclaimer*__: All opinions are based on my analysis and thoughts regarding the new AI Policy and strict adoption before giving access to AI Infrastructure or AI Domain of RAN node or Core network. Each layer of stack needs to be hardening and a proper sanitization before allowing full and/or partial access.
+
+# `agent_shield` – reference implementation (Python)
+
+A reusable runtime security layer that sits between an AI agent and its tools. Layer design is informed by the
+paper *Securing Agentic AI Systems – A Multilayer Security Framework* (`2512.18043v1.pdf`).
+
+| Layer | Module | Protects against |
+|---|---|---|
+| L1 | `input_guard.py` | Prompt injection in tool args / tool results; untrusted content is wrapped in `<untrusted>` tags |
+| L2 | `policy.py` | Unknown identities, tool misuse, argument abuse (allow/deny regex rules) |
+| L3 | `monitor.py` | Rate bursts, runaway loops, call/cost budgets (denial-of-wallet), repeated violations, behavioural drift |
+| L4 | `output_guard.py` | Secrets / PII leakage (redaction) |
+| L5 | `approval.py` | Human approval gate for high-risk actions (default deny, fails closed) |
+| L6 | `audit.py` | Tamper-evident hash-chained JSONL audit log (`AuditLog.verify`) |
+| L7 | `killswitch.py` | Per-agent quarantine and global halt |
+
+`shield.py` orchestrates the layers: `Shield.execute(ToolCall(...))` raises `SecurityError` when blocked.
+Policies and thresholds live in `policies/default.yaml` (`limits`: `calls_per_minute`, `max_same_call_repeats`,
+`max_calls_per_task`, `max_cost_per_task`, `max_denials`, `drift_min_baseline`).
+
+```
+pip install -e ".[dev]"
+pytest
+python examples/demo.py
+```
+
+**Limitations:** regex injection detection and frequency-based drift detection are baselines; for production add an
+ML classifier, statistical anomaly detection, and sandboxed tool execution.
