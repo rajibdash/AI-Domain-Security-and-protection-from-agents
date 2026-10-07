@@ -53,4 +53,80 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
 1. https://pipelab.org/learn/ai-agent-security/
 2. https://securecontrolsframework.com/blog-posts/ai-agent-security-build-for-the-agent-that-never-gives-up
 
+---
+
+```
+𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐈𝐬 𝐧𝐨𝐭 𝐎𝐧𝐞 𝐓𝐨𝐨𝐥, 𝐈𝐭 𝐢𝐬 𝐚 𝐒𝐭𝐚𝐜𝐤
+Buying one security product and calling your AI "secure" is like locking the front door while leaving every window open. 
+
+Real AI security is six layers deep:
+
+𝐋𝐀𝐘𝐄𝐑 𝟏: 𝐈𝐃𝐄𝐍𝐓𝐈𝐓𝐘 𝐀𝐍𝐃 𝐀𝐂𝐂𝐄𝐒𝐒
+Purpose: Control who can access AI systems, models, and data.
+What it includes: Model APIs, internal AI tools, agent-level permissions.
+Key controls:
+- Role-based and attribute-based access
+- Zero-trust architecture
+- API authentication
+
+No identity layer means anyone or any agent can reach your models.
+
+𝐋𝐀𝐘𝐄𝐑 𝟐: 𝐃𝐀𝐓𝐀 𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍
+Purpose: Safeguard sensitive organizational data before it is used by AI models.
+What it protects: Personally identifiable information, financial records, internal business data.
+Key controls:
+- Data masking
+- Tokenization
+- Encryption (in transit and at rest)
+
+𝐋𝐀𝐘𝐄𝐑 𝟑: 𝐏𝐑𝐎𝐌𝐏𝐓 𝐀𝐍𝐃 𝐈𝐍𝐏𝐔𝐓 𝐒𝐄𝐂𝐔𝐑𝐈𝐓𝐘
+Purpose: Defend AI models against malicious or manipulated inputs.
+Risks handled: Prompt injection attacks, data leakage through prompts, jailbreak attempts.
+Key controls:
+- Input validation
+- Prompt filtering
+- Policy enforcement
+- Rate limiting
+
+This is the layer most teams skip and where most AI-specific attacks happen.
+
+𝐋𝐀𝐘𝐄𝐑 𝟒: 𝐆𝐎𝐕𝐄𝐑𝐍𝐀𝐍𝐂𝐄 𝐀𝐍𝐃 𝐂𝐎𝐌𝐏𝐋𝐈𝐀𝐍𝐂𝐄
+Purpose: Ensure AI systems comply with regulations and internal policies.
+Framework coverage: GDPR, EU AI Act, ISO 42001.
+Key controls:
+- Audit logging
+- Risk classification
+- Decision traceability
+- Policy enforcement
+
+𝐋𝐀𝐘𝐄𝐑 𝟓: 𝐎𝐔𝐓𝐏𝐔𝐓 𝐕𝐀𝐋𝐈𝐃𝐀𝐓𝐈𝐎𝐍
+Purpose: Verify AI-generated responses before they are used or acted upon.
+Risks addressed: Hallucinated outputs, compliance violations, unsafe or harmful responses.
+Key controls:
+- Fact-checking mechanisms
+- Policy validation
+- Output moderation
+
+𝐋𝐀𝐘𝐄𝐑 𝟔: 𝐌𝐎𝐍𝐈𝐓𝐎𝐑𝐈𝐍𝐆 𝐀𝐍𝐃 𝐎𝐁𝐒𝐄𝐑𝐕𝐀𝐁𝐈𝐋𝐈𝐓𝐘
+Purpose: Continuously track AI system behavior in production environments.
+What it monitors: Usage patterns, response accuracy, model drift, latency.
+Key controls:
+- Behavior tracking
+- Audit logs
+- Performance monitoring
+
+𝐖𝐇𝐄𝐑𝐄 𝐓𝐄𝐀𝐌𝐒 𝐆𝐎 𝐖𝐑𝐎𝐍𝐆
+They invest heavily in Layer 1 (identity and access) and ignore Layers 3 and 5 (prompt security and output validation). 
+The result is a system that authenticates users perfectly but lets prompt injections and hallucinated outputs through unchecked.
+
+𝐓𝐇𝐄 𝐏𝐑𝐈𝐍𝐂𝐈𝐏𝐋𝐄
+AI security is a stack, not a tool. 
+Six layers, each protecting a different attack surface. 
+Miss one and the others can not compensate.
+
+𝐇𝐨𝐰 𝐦𝐚𝐧𝐲 𝐨𝐟 𝐭𝐡𝐞𝐬𝐞 𝐬𝐢𝐱 𝐥𝐚𝐲𝐞𝐫𝐬 𝐝𝐨𝐞𝐬 𝐲𝐨𝐮𝐫 𝐀𝐈 𝐬𝐲𝐬𝐭𝐞𝐦 𝐜𝐮𝐫𝐫𝐞𝐧𝐭𝐥𝐲 𝐜𝐨𝐯𝐞𝐫?
+
+```
+---
+
 __*Disclaimer*__: All opinions are based on my analysis and thoughts regarding the new AI Policy and strict adoption before giving access to AI Infrastructure or AI Domain of RAN node or Core network. Each layer of stack needs to be hardening and a proper sanitization before allowing full and/or partial access.
