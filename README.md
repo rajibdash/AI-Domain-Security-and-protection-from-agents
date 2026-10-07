@@ -53,6 +53,7 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
 1. https://pipelab.org/learn/ai-agent-security/
 2. https://securecontrolsframework.com/blog-posts/ai-agent-security-build-for-the-agent-that-never-gives-up
 3. https://saviynt.com/blog/defense-in-depth-ai-agents-five-layers
+4. https://vorlon.io/ai-security/ai-agent-security-monitoring-guide
 
 ---
 
