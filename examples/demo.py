@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 audit_path = os.path.join(tempfile.mkdtemp(), "audit.jsonl")
 # Non-interactive approver: only approves mail to example.com
 approver = ApprovalGate(lambda call, why: call.args.get("to", "").endswith("@example.com"))
-shield = Shield(PolicyEngine.from_file(ROOT / "policies" / "default.yaml"),
+shield = Shield(PolicyEngine.from_file(ROOT / "src" / "agent_shield" / "policies" / "default.yaml"),
                 approval=approver, audit=AuditLog(audit_path))
 shield.register("web_search", lambda q: f"results for {q}")
 shield.register("read_file", lambda path: "key AKIAABCDEFGHIJKLMNOP")
