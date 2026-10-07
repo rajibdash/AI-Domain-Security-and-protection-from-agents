@@ -3,12 +3,12 @@ To secure AI Agents operating within RAN, TN and Core Network (5G/6G) domains, w
 
 The Telemetry data streams (whether classified and/or unclassified database), RRC signaling, and AMF/SMF control plane functions operate in milliseconds. So a single misconfigured or manipulated agent hallucinating a cell-shutdown or bulk-detaching subscribers, steal the vulnerable information of node/user could trigger a massive regional blackout.
 
-# Strict Rules Adoption for AI Security
-A. Identity and cross-domain delegation (layer 1)
-B. Inference Guardrails & Prompt Interception (Layer 2)
-C. Deterministic Policy and/or certificate Enforcement (Layer 3)
-D. The Isolated Execution Boundary (Layer 4)
-E. Telemetry Egress & Blast Radius Controls (Layer 5)
+# Strict Rules Adoption for AI Security with multi layer approach
+* A. Identity and cross-domain delegation (layer 1)
+* B. Inference Guardrails & Prompt Interception (Layer 2)
+* C. Deterministic Policy and/or certificate Enforcement (Layer 3)
+* D. The Isolated Execution Boundary (Layer 4)
+* E. Telemetry Egress & Blast Radius Controls (Layer 5)
 
 ```
 User
