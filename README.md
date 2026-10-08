@@ -124,6 +124,78 @@ A run is repeatable when the following are fixed or recorded:
 | Isolated execution | Faulty or malicious tool calls remain contained |
 | Telemetry egress / blast radius | Data leakage and impact radius stay within limits; kill switch works |
 
+## AI-driven Intrusion Detection
+
+AI-driven intrusion detection combines statistical detection, machine learning, and controlled agent workflows to identify attacks earlier and respond more intelligently than signature-only systems.
+
+### Design objectives
+- Detect known and unknown threats across RAN, TN, Core, and the agent plane.
+- Minimize detection latency while preserving explainability.
+- Keep response actions bounded, auditable, and reversible.
+- Prevent prompt injection and tool misuse from corrupting the detection workflow.
+
+### Recommended architecture
+
+```text
+Telemetry / Logs / Flows / Control-plane events / Agent audit logs
+        ↓
+Ingestion + masking + normalization
+        ↓
+Feature store + baselines per entity
+        ↓
+Detection engine
+  ├─ rules/signatures
+  ├─ statistical anomaly models
+  ├─ ML classification models
+  └─ agent-behaviour detectors
+        ↓
+Alert scoring + evidence bundle
+        ↓
+Agentic triage workflow
+  ├─ Triage agent
+  ├─ Investigator agent
+  ├─ Decision agent
+  ├─ Approval gate
+  └─ Response agent
+        ↓
+Verified response + rollback + audit
+```
+
+### Workflow
+1. **Detect**: the system flags deviations from baseline.
+2. **Correlate**: related signals are grouped into one incident.
+3. **Investigate**: the agent gathers evidence from logs, topology, and recent changes.
+4. **Decide**: the agent maps the incident to a pre-approved playbook.
+5. **Approve**: high-impact actions require human approval.
+6. **Respond**: bounded actions are executed through a sandbox.
+7. **Verify**: the system confirms the threat is contained and service health is stable.
+8. **Learn**: outcomes are stored for tuning and retraining.
+
+### Recommended model stack
+- **Rules and signatures** for precise, explainable, low-latency detection.
+- **Statistical models** for burst, volume, and seasonality anomalies.
+- **Unsupervised ML** for novel behaviour and zero-day patterns.
+- **Supervised ML** for classifying known attack categories.
+- **Sequence models** for protocol and workflow abuse.
+- **LLM-based agents** only for triage, explanation, and controlled investigation — never as the final policy authority.
+
+### Detection-time targets
+The target depends on the plane and impact:
+
+| Plane / use case | Target detection time |
+|---|---|
+| Control-plane critical anomalies | sub-second to a few seconds |
+| RAN/TN operational anomalies | a few seconds |
+| Core-network behavioural anomalies | a few seconds to tens of seconds |
+| Cross-domain correlation and enrichment | tens of seconds |
+| Human-reviewed high-impact actions | bounded by an approval SLA |
+
+### Operational limits
+- Use deterministic policy for the final decision.
+- Keep model inference as a decision-support layer, not a control layer.
+- Default to deny on unclear or conflicting signals.
+- Always maintain rollback and quarantine capabilities.
+
 ## Strategy, Architecture, and Evaluation
 
 ### 1. Strategy
