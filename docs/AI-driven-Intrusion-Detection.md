@@ -25,7 +25,7 @@ Key principle: **detection can be probabilistic (ML), but enforcement must stay 
 ## 3. Two detection scopes
 
 1. **Network IDS** (what the agents protect): signalling, user-plane, management-plane and telemetry anomalies.
-2. **Agent IDS** (protecting the agents): anomalous tool calls, rate bursts, argument abuse, policy-violation streaks, behavioural drift. This is already partly provided by `agent_shield` (`monitor.py`, `policy.py`, `audit.py`, `killswitch.py`).
+2. **Agent IDS** (protecting the agents): anomalous tool calls, rate bursts, argument abuse, policy-violation streaks, behavioural drift. This is already partly provided by `agent_shield` (`monitor.py[...]`
 
 ## 4. Reference architecture
 
@@ -121,7 +121,7 @@ Alert ─► [1 Triage] ─► [2 Investigate] ─► [3 Decide] ─► [4 Appro
 ```
 
 1. **Triage**: deduplicate, suppress known-benign (maintenance windows), compute priority = severity × asset criticality × confidence.
-2. **Investigate**: bounded tool use (timeouts, call budgets) to gather evidence; output a structured timeline. All retrieved content is treated as **untrusted** (prompt-injection risk, e.g. attacker-controlled log fields).
+2. **Investigate**: bounded tool use (timeouts, call budgets) to gather evidence; output a structured timeline. All retrieved content is treated as **untrusted** (prompt-injection risk, e.g. attacker-[...]
 3. **Decide**: map to a playbook from a **fixed catalogue**; the agent selects and parameterises, it does not invent new action types.
 4. **Approve/Gate**: the Policy Engine checks identity, network state and blast radius. Risk tiers:
    - Tier 0 (observe): auto, e.g. tag, raise ticket, increase logging.
@@ -183,7 +183,7 @@ Follow the repeatable-benchmark approach in the main README (fixed scenarios, di
 | Efficiency | Tokens/cost per incident, tool calls per incident, analyst hours saved |
 | Robustness | Success against evasion, prompt injection via logs, data-poisoning tests |
 
-**Scenario set**: replayed attack datasets and simulated attacks (signalling storm, rogue base station, subscriber enumeration, lateral movement between NFs, exfiltration over telemetry, prompt injection embedded in log fields, a compromised agent calling forbidden tools). Include benign-but-unusual cases (maintenance, flash crowds, events) to measure false positives.
+**Scenario set**: replayed attack datasets and simulated attacks (signalling storm, rogue base station, subscriber enumeration, lateral movement between NFs, exfiltration over telemetry, prompt inject...
 
 **Release gates (example)**: zero critical safety violations; recall above baseline for each critical attack class; false-positive rate under agreed budget; MTTD/MTTR within target.
 
