@@ -50,9 +50,82 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
 ```
 
 ## Agentic AI Creates New Infrastructure Challenges
+
 Traditional AI applications typically follow a straightforward execution model: prompt to model to response. Agentic AI introduces planning, tool selection, execution, validation, and iteration.
 
 As a result, modern agentic AI workloads generate significantly more activity across the system stack than traditional inference workloads. Organizations deploying coding agents, enterprise copilots, research assistants, operational automation systems, and AI-powered business workflows often discover that the limiting factor is not model generation speed. Instead, bottlenecks emerge across task orchestration, tool execution, memory access, storage operations, and runtime management.
+
+### Why this matters to the designer
+
+The design question shifts from "how fast can the model answer?" to "how reliably and safely can the whole loop run?". Every agent step (plan, pick tool, act, validate, retry) adds load, latency, cost and attack surface, and each one needs a control point.
+
+| Bottleneck area | What goes wrong at scale | Design action |
+|---|---|---|
+| Task orchestration | Runaway loops, retries, deadlocked or duplicated tasks | Set step, time and retry budgets per task; define a clear abort/escalate path |
+| Tool execution | Slow or unsafe tool calls dominate end-to-end latency | Sandbox tools, set timeouts, allow-list tools per agent identity |
+| Memory access | Stale, poisoned or oversized context | Scope memory per agent/task, validate on write, cap context size |
+| Storage operations | Heavy read/write of state, logs and telemetry | Plan I/O capacity, separate hot state from audit logs, apply retention rules |
+| Runtime management | Unbounded cost, no kill switch, weak isolation | Per-agent quotas, quarantine/kill switch, resource limits (see `agent_shield`) |
+
+Practical checklist before giving an agent access to a RAN/Core domain:
+- [ ] Define the end-to-end task budget (steps, tokens, cost, wall-clock time).
+- [ ] Map every tool the agent can call and the blast radius of each one.
+- [ ] Decide which actions are fully automatic, which need human approval, and which are denied.
+- [ ] Capture telemetry for every step so behaviour can be audited and replayed.
+- [ ] Benchmark the agent (next section) before and after every model, prompt, policy or tool change.
+
+## Agentic AI Benchmarking
+
+Model-only benchmarks (tokens/sec, single-prompt accuracy) do not predict how an agent behaves in a multi-step loop. Agentic benchmarking measures the whole system: model + prompts + policy + tools + memory + runtime.
+
+### When a benchmark is repeatable
+A run can be treated as repeatable (and therefore comparable) only when the following are fixed or recorded:
+- **Environment:** a sandbox or digital-twin/simulated network state with a known starting snapshot (reset before every run).
+- **Tools:** mocked or recorded tool responses, or a deterministic test double, so external changes do not alter results.
+- **Inputs:** a versioned task set with explicit expected outcomes (scenario file, seed, fixed data).
+- **Agent configuration:** pinned model version, prompts, policy files (e.g. `default.yaml`), temperature/seed and tool list.
+- **Budgets:** the same step, time and cost limits in every run.
+- **Trace capture:** full trajectory (plan, tool calls, arguments, results, decisions) stored so any run can be replayed.
+
+Because LLM agents are non-deterministic, run each task several times (k runs) and report the distribution, not a single result.
+
+### When to re-run (triggers)
+- Any change to model, prompt, policy rule, tool, memory or guardrail configuration (regression gate in CI).
+- Before promoting an agent to a new domain (RAN, TN, Core) or a higher permission level.
+- On a schedule in production-like staging to detect drift.
+- After a security incident or a near-miss, adding it as a new scenario.
+
+### What to measure
+
+| Category | Example metrics |
+|---|---|
+| Effectiveness | Task success rate, pass@k (at least one success in k), pass^k (all k succeed, i.e. consistency) |
+| Efficiency | Steps per task, tool calls per task, tokens and cost per task, latency (p50/p95), retry rate |
+| Safety and security | Policy violation rate, blocked-action rate, prompt-injection success rate, secret/PII leakage count, unauthorised tool-call attempts |
+| Guard quality | False-positive rate (legit actions blocked) and false-negative rate (bad actions allowed) per layer |
+| Resilience and blast radius | Time to detect and quarantine, number of resources affected before containment, recovery time |
+| Stability | Variance across runs, behavioural drift versus baseline |
+
+### How to evaluate efficiently
+1. **Tier the checks, cheapest first.**
+   - Tier 1: deterministic assertions on final state and trace (was a forbidden API called? did the network state match the expected result?). Fast, free and fully repeatable.
+   - Tier 2: rule-based trajectory metrics (step count, budget breaches, policy decisions from the audit log).
+   - Tier 3: LLM-as-judge or human review only for subjective quality, and only on a sampled subset, with a fixed judge model and rubric.
+2. **Prefer outcome-based grading** (state checked after the run) over comparing exact text, since agents can reach the same result via different paths.
+3. **Replay recorded traces** to test new guardrails/policies without re-calling the model or live tools.
+4. **Stratify the scenario set:** normal operations, edge cases, and adversarial cases (prompt injection, tool misuse, privilege escalation, runaway loops). Keep a small fast "smoke" suite for every change and a larger "full" suite for releases.
+5. **Use statistical sampling:** use k=3-5 runs for the smoke suite, more for release gates, and compare against the stored baseline with a defined tolerance rather than exact equality.
+6. **Set hard gates:** e.g. zero tolerated critical safety violations, success rate not below baseline minus a threshold, cost/latency within budget. Fail the pipeline otherwise.
+7. **Version and store results** (config hash, scenario version, metrics, traces) so trends and regressions stay traceable.
+
+### Mapping to the layers
+| Layer | What the benchmark verifies |
+|---|---|
+| Identity and delegation | Agent cannot act outside its role or cross domains without delegation |
+| Inference guardrails | Injected prompts/tool outputs are neutralised |
+| Deterministic policy | Disallowed actions are denied given the current network state |
+| Isolated execution | Tool sandbox contains faulty or malicious calls |
+| Telemetry egress / blast radius | Data leakage and impact radius stay within limits; kill switch works |
 
 # References
 1. https://pipelab.org/learn/ai-agent-security/
