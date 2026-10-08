@@ -49,6 +49,11 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
 
 ```
 
+## Agentic AI Creates New Infrastructure Challenges
+Traditional AI applications typically follow a straightforward execution model: prompt to model to response. Agentic AI introduces planning, tool selection, execution, validation, and iteration.
+
+As a result, modern agentic AI workloads generate significantly more activity across the system stack than traditional inference workloads. Organizations deploying coding agents, enterprise copilots, research assistants, operational automation systems, and AI-powered business workflows often discover that the limiting factor is not model generation speed. Instead, bottlenecks emerge across task orchestration, tool execution, memory access, storage operations, and runtime management.
+
 # References
 1. https://pipelab.org/learn/ai-agent-security/
 2. https://securecontrolsframework.com/blog-posts/ai-agent-security-build-for-the-agent-that-never-gives-up
