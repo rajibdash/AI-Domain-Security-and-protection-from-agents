@@ -1,6 +1,6 @@
-# Engineering Specification & Complete Realization Blueprint: Hardened MCNH
+# Engineering Specification & Complete Realization Blueprint: Hardened MCNH (Mission Critical Network Hub)
 
-## 1. Cryptographic Boundary & HSM Infrastructure Design
+## 1. Cryptographic Boundary & HSM Infrastructure Design (Current thought)
 The MCNH segments operational regions into two distinct physical and logical security tiers, aligning explicitly with **3GPP SECAM** and **NIST SP 800-207**.
 
 ```
@@ -24,6 +24,7 @@ The MCNH segments operational regions into two distinct physical and logical sec
 |  | Active Zeroization |                 | (AMF / SMF / Local UPF)  |  |
 |  +--------------------+                 +--------------------------+  |
 +-----------------------------------------------------------------------+
+
 ```
 
 ### 1.1 Central Core Tier (FIPS 140-3 Level 3)
@@ -209,6 +210,7 @@ Multi-vendor RAN architectures (Ericsson, Nokia, Samsung) terminate safely by de
 ## 5. Advanced System Realization Paths
 
 ### 5.1 eBPF Go-Based Kernel Tracing Pipeline
+
 ```go
 package main
 
@@ -280,6 +282,7 @@ func main() {
 ```
 
 ### 5.2 Multi-Tenant OpenShift/K8s Helm Values Infrastructure
+
 ```yaml
 global:
   environment: production-edge-mec
