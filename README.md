@@ -57,20 +57,23 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
 
 ---
 
+__*AI Security is not One Tool, it is a Stack.*__
+
 ```
-𝐀𝐈 𝐒𝐞𝐜𝐮𝐫𝐢𝐭𝐲 𝐈𝐬 𝐧𝐨𝐭 𝐎𝐧𝐞 𝐓𝐨𝐨𝐥, 𝐈𝐭 𝐢𝐬 𝐚 𝐒𝐭𝐚𝐜𝐤
-Buying one security product and calling your AI "secure" is like locking the front door while leaving every window open. 
+So, purchasing one security product and calling that your AI "secure" is like
+locking the front door while leaving every window open. 
 
-Real AI security is six layers deep:
+Real AI security is six layers deep(Current Best Thinking):
 
-𝐋𝐀𝐘𝐄𝐑 𝟏: 𝐈𝐃𝐄𝐍𝐓𝐈𝐓𝐘 𝐀𝐍𝐃 𝐀𝐂𝐂𝐄𝐒𝐒
+𝐋𝐀𝐘𝐄𝐑 𝟏: 𝐈𝐃𝐄𝐍𝐓𝐈𝐓𝐘 𝐀𝐍𝐃 𝐀𝐂𝐂𝐄𝐒𝐒 authorization
 Purpose: Control who can access AI systems, models, and data.
 What it includes: Model APIs, internal AI tools, agent-level permissions.
 Key controls:
 - Role-based and attribute-based access
-- Zero-trust architecture
+- Zero-trust architecture (ZTA)
 - API authentication
 
+Rationale:
 No identity layer means anyone or any agent can reach your models.
 
 𝐋𝐀𝐘𝐄𝐑 𝟐: 𝐃𝐀𝐓𝐀 𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍
@@ -90,6 +93,7 @@ Key controls:
 - Policy enforcement
 - Rate limiting
 
+Rationale:
 This is the layer most teams skip and where most AI-specific attacks happen.
 
 𝐋𝐀𝐘𝐄𝐑 𝟒: 𝐆𝐎𝐕𝐄𝐑𝐍𝐀𝐍𝐂𝐄 𝐀𝐍𝐃 𝐂𝐎𝐌𝐏𝐋𝐈𝐀𝐍𝐂𝐄
@@ -121,10 +125,12 @@ Key controls:
 They invest heavily in Layer 1 (identity and access) and ignore Layers 3 and 5 (prompt security and output validation). 
 The result is a system that authenticates users perfectly but lets prompt injections and hallucinated outputs through unchecked.
 
-𝐓𝐇𝐄 𝐏𝐑𝐈𝐍𝐂𝐈𝐏𝐋𝐄
-AI security is a stack, not a tool. 
-Six layers, each protecting a different attack surface. 
-Miss one and the others can not compensate.
+THE PRINCIPLE:
+- AI security is a stack, not a tool. 
+- Six layers, each protecting a different attack surface. 
+- Defence in depth across each layer for every agent access.
+- Predictive and prompt threat measuring or assessing.
+- Miss one and the others can not compensate.
 
 𝐇𝐨𝐰 𝐦𝐚𝐧𝐲 𝐨𝐟 𝐭𝐡𝐞𝐬𝐞 𝐬𝐢𝐱 𝐥𝐚𝐲𝐞𝐫𝐬 𝐝𝐨𝐞𝐬 𝐲𝐨𝐮𝐫 𝐀𝐈 𝐬𝐲𝐬𝐭𝐞𝐦 𝐜𝐮𝐫𝐫𝐞𝐧𝐭𝐥𝐲 𝐜𝐨𝐯𝐞𝐫?
 
