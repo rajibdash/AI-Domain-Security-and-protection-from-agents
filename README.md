@@ -219,6 +219,7 @@ Evaluation should be continuous, repeatable, and scenario-based. Benchmark the s
 8. https://docs.cloud.google.com/iam/docs/agent-identity-overview
 
 ---
+
 __*AI Security is not One Tool, it is a Stack.*__
 
 ```text
