@@ -1,19 +1,24 @@
 # AI-Domain-Security-and-protection-from-agents (__*work in progress*__)
-To secure AI Agents operating within RAN, TN and Core Network (5G/6G) domains, we cannot rely on traditional static firewalls or basic LLM text-alignment guardrails.
 
-The Telemetry data streams (whether classified and/or unclassified database), RRC signaling, and AMF/SMF control plane functions operate in milliseconds. So a single misconfigured or manipulated agent hallucinating a cell-shutdown or bulk-detaching subscribers, steal the vulnerable information of node/user could trigger a massive regional blackout.
+## Overview
+To secure AI agents operating within RAN, TN, and Core Network (5G/6G) domains, we cannot rely on traditional static firewalls or basic LLM text-alignment guardrails.
 
-# Strict Rules Adoption for AI Security with multi layer approach (detailing wil be done: Design & Mapping)
-* A. Agent Identity and cross-domain delegation (layer 1)
-* B. Inference Guardrails & Prompt Interception (Layer 2)
-* C. Deterministic Policy and/or certificate Enforcement based on network state (Layer 3)
-* D. The Isolated Execution Boundary (Layer 4)
-* E. Telemetry Egress & Blast Radius Controls (Layer 5)
+The telemetry data streams, RRC signaling, and AMF/SMF control plane functions operate in milliseconds. A single misconfigured or manipulated agent can therefore create outsized operational impact, including service disruption, unsafe automation, or exposure of sensitive network information.
 
-* __Security Evaluation Framework__: To evaluate the operational readiness of your security layer, monitor and benchmark these layers against unexpected agent behaviors.
+## Strict Rules Adoption for AI Security
+A multi-layer approach is required:
 
+1. **Agent identity and cross-domain delegation** — establish who the agent is allowed to act for.
+2. **Inference guardrails and prompt interception** — inspect and constrain untrusted prompts and tool content.
+3. **Deterministic policy and certificate enforcement** — validate actions against current network state.
+4. **Isolated execution boundary** — contain tool execution and reduce blast radius.
+5. **Telemetry egress and blast radius controls** — control what leaves the system and how far faults can spread.
 
-```
+**Security evaluation framework:** Monitor and benchmark these layers against unexpected agent behaviors to assess operational readiness.
+
+## Reference Execution Flow
+
+```text
 User
 ↓
 AI Agent
@@ -25,13 +30,12 @@ Permission Gateway
 Tool Sandbox
 ↓
 Infrastructure APIs
-
 ```
 
-# A conceptualize thought:
-The industry standard architecture for this environment is **3GPP-aligned Multi-Layer Agentic AI Security (MAAIS)**, heavily decoupling agent intelligence from security enforcement. A through sanitization or trusted boundary needed to control rougue agents.
+## Architecture Concept
+The industry standard architecture for this environment is a **3GPP-aligned Multi-Layer Agentic AI Security (MAAIS)** model that decouples agent intelligence from security enforcement. A trusted sanitization boundary is needed to control rogue or misaligned agents.
 
-```
+```text
 [ AI Agent (RAN/Core Domain) ]
                  │
                  ▼ (Intent / Proposed API Call)
@@ -46,88 +50,92 @@ The industry standard architecture for this environment is **3GPP-aligned Multi-
                  │
                  ▼ (Verified, Sanitized 3GPP Command)
    [ Network Plane: Near-RT RIC / O-CU / AMF / SMF ]
-
 ```
 
 ## Agentic AI Creates New Infrastructure Challenges
 
-Traditional AI applications typically follow a straightforward execution model: prompt to model to response. Agentic AI introduces planning, tool selection, execution, validation, and iteration.
+Traditional AI applications typically follow a straightforward execution model: prompt to model to response. Agentic AI systems are different. They introduce planning, tool selection, execution, validation, and iteration into the workflow.
 
-As a result, modern agentic AI workloads generate significantly more activity across the system stack than traditional inference workloads. Organizations deploying coding agents, enterprise copilots, research assistants, operational automation systems, and AI-powered business workflows often discover that the limiting factor is not model generation speed. Instead, bottlenecks emerge across task orchestration, tool execution, memory access, storage operations, and runtime management.
+As a result, modern agentic AI workloads generate significantly more activity across the system stack than traditional inference workloads. Organizations deploying coding agents, enterprise copilots, research assistants, operational automation systems, and AI-powered business workflows often find that the primary bottleneck is not model generation speed. Instead, pressure accumulates across task orchestration, tool execution, memory access, storage operations, and runtime management.
 
 ### Why this matters to the designer
 
-The design question shifts from "how fast can the model answer?" to "how reliably and safely can the whole loop run?". Every agent step (plan, pick tool, act, validate, retry) adds load, latency, cost and attack surface, and each one needs a control point.
+The design question shifts from **“How fast can the model answer?”** to **“How reliably and safely can the full loop run?”** Every agent step — plan, pick tool, act, validate, retry — adds load, latency, cost, and attack surface. Each one needs a control point.
 
 | Bottleneck area | What goes wrong at scale | Design action |
 |---|---|---|
-| Task orchestration | Runaway loops, retries, deadlocked or duplicated tasks | Set step, time and retry budgets per task; define a clear abort/escalate path |
+| Task orchestration | Runaway loops, retries, deadlocked or duplicated tasks | Set step, time, and retry budgets per task; define a clear abort/escalate path |
 | Tool execution | Slow or unsafe tool calls dominate end-to-end latency | Sandbox tools, set timeouts, allow-list tools per agent identity |
-| Memory access | Stale, poisoned or oversized context | Scope memory per agent/task, validate on write, cap context size |
-| Storage operations | Heavy read/write of state, logs and telemetry | Plan I/O capacity, separate hot state from audit logs, apply retention rules |
-| Runtime management | Unbounded cost, no kill switch, weak isolation | Per-agent quotas, quarantine/kill switch, resource limits (see `agent_shield`) |
+| Memory access | Stale, poisoned, or oversized context | Scope memory per agent/task, validate on write, cap context size |
+| Storage operations | Heavy read/write of state, logs, and telemetry | Plan I/O capacity, separate hot state from audit logs, apply retention rules |
+| Runtime management | Unbounded cost, no kill switch, weak isolation | Per-agent quotas, quarantine/kill switch, resource limits |
 
-Practical checklist before giving an agent access to a RAN/Core domain:
-- [ ] Define the end-to-end task budget (steps, tokens, cost, wall-clock time).
+### Practical checklist
+
+- [ ] Define the end-to-end task budget: steps, tokens, cost, and wall-clock time.
 - [ ] Map every tool the agent can call and the blast radius of each one.
 - [ ] Decide which actions are fully automatic, which need human approval, and which are denied.
-- [ ] Capture telemetry for every step so behaviour can be audited and replayed.
-- [ ] Benchmark the agent (next section) before and after every model, prompt, policy or tool change.
+- [ ] Capture telemetry for every step so behavior can be audited and replayed.
+- [ ] Benchmark the agent before and after every model, prompt, policy, or tool change.
 
 ## Agentic AI Benchmarking
 
-Model-only benchmarks (tokens/sec, single-prompt accuracy) do not predict how an agent behaves in a multi-step loop. Agentic benchmarking measures the whole system: model + prompts + policy + tools + memory + runtime.
+Model-only benchmarks do not predict how an agent behaves in a multi-step loop. Agentic benchmarking measures the whole system: model, prompts, policy, tools, memory, and runtime.
 
 ### When a benchmark is repeatable
-A run can be treated as repeatable (and therefore comparable) only when the following are fixed or recorded:
-- **Environment:** a sandbox or digital-twin/simulated network state with a known starting snapshot (reset before every run).
-- **Tools:** mocked or recorded tool responses, or a deterministic test double, so external changes do not alter results.
-- **Inputs:** a versioned task set with explicit expected outcomes (scenario file, seed, fixed data).
-- **Agent configuration:** pinned model version, prompts, policy files (e.g. `default.yaml`), temperature/seed and tool list.
-- **Budgets:** the same step, time and cost limits in every run.
-- **Trace capture:** full trajectory (plan, tool calls, arguments, results, decisions) stored so any run can be replayed.
+A run is repeatable when the following are fixed or recorded:
 
-Because LLM agents are non-deterministic, run each task several times (k runs) and report the distribution, not a single result.
+- **Environment:** sandbox or digital-twin state with a known starting snapshot.
+- **Tools:** mocked, recorded, or deterministic tool responses.
+- **Inputs:** versioned scenario set with explicit expected outcomes.
+- **Configuration:** pinned model, prompts, policies, temperature/seed, and tool list.
+- **Budgets:** the same step, time, and cost limits.
+- **Trace capture:** complete trajectory logs for replay and audit.
 
-### When to re-run (triggers)
-- Any change to model, prompt, policy rule, tool, memory or guardrail configuration (regression gate in CI).
-- Before promoting an agent to a new domain (RAN, TN, Core) or a higher permission level.
-- On a schedule in production-like staging to detect drift.
-- After a security incident or a near-miss, adding it as a new scenario.
+### How to evaluate efficiently
+1. **Tier the checks from cheapest to most expensive.**
+   - Tier 1: final-state assertions and trace checks.
+   - Tier 2: rule-based trajectory metrics.
+   - Tier 3: LLM-as-judge or human review for subjective quality only.
+2. **Prefer outcome-based grading** over exact text matching.
+3. **Replay recorded traces** for regression testing.
+4. **Separate smoke suites from release suites.**
+5. **Use statistical sampling** across multiple runs.
+6. **Set hard gates** for safety, cost, and latency.
+7. **Version every benchmark artifact** for trend tracking.
 
 ### What to measure
 
 | Category | Example metrics |
 |---|---|
-| Effectiveness | Task success rate, pass@k (at least one success in k), pass^k (all k succeed, i.e. consistency) |
-| Efficiency | Steps per task, tool calls per task, tokens and cost per task, latency (p50/p95), retry rate |
-| Safety and security | Policy violation rate, blocked-action rate, prompt-injection success rate, secret/PII leakage count, unauthorised tool-call attempts |
-| Guard quality | False-positive rate (legit actions blocked) and false-negative rate (bad actions allowed) per layer |
-| Resilience and blast radius | Time to detect and quarantine, number of resources affected before containment, recovery time |
-| Stability | Variance across runs, behavioural drift versus baseline |
-
-### How to evaluate efficiently
-1. **Tier the checks, cheapest first.**
-   - Tier 1: deterministic assertions on final state and trace (was a forbidden API called? did the network state match the expected result?). Fast, free and fully repeatable.
-   - Tier 2: rule-based trajectory metrics (step count, budget breaches, policy decisions from the audit log).
-   - Tier 3: LLM-as-judge or human review only for subjective quality, and only on a sampled subset, with a fixed judge model and rubric.
-2. **Prefer outcome-based grading** (state checked after the run) over comparing exact text, since agents can reach the same result via different paths.
-3. **Replay recorded traces** to test new guardrails/policies without re-calling the model or live tools.
-4. **Stratify the scenario set:** normal operations, edge cases, and adversarial cases (prompt injection, tool misuse, privilege escalation, runaway loops). Keep a small fast "smoke" suite for every change and a larger "full" suite for releases.
-5. **Use statistical sampling:** use k=3-5 runs for the smoke suite, more for release gates, and compare against the stored baseline with a defined tolerance rather than exact equality.
-6. **Set hard gates:** e.g. zero tolerated critical safety violations, success rate not below baseline minus a threshold, cost/latency within budget. Fail the pipeline otherwise.
-7. **Version and store results** (config hash, scenario version, metrics, traces) so trends and regressions stay traceable.
+| Effectiveness | Task success rate, pass@k, consistency across runs |
+| Efficiency | Steps per task, tool calls per task, tokens, cost, latency, retry rate |
+| Safety and security | Policy violations, blocked actions, prompt-injection success, PII leakage, unauthorized calls |
+| Guard quality | False positives and false negatives per layer |
+| Resilience | Time to detect, quarantine, and recover |
+| Stability | Variance across runs, behavioral drift versus baseline |
 
 ### Mapping to the layers
 | Layer | What the benchmark verifies |
 |---|---|
-| Identity and delegation | Agent cannot act outside its role or cross domains without delegation |
-| Inference guardrails | Injected prompts/tool outputs are neutralised |
-| Deterministic policy | Disallowed actions are denied given the current network state |
-| Isolated execution | Tool sandbox contains faulty or malicious calls |
+| Identity and delegation | Agent stays within its role and domain |
+| Inference guardrails | Injected prompts and tool outputs are neutralized |
+| Deterministic policy | Disallowed actions are denied given current network state |
+| Isolated execution | Faulty or malicious tool calls remain contained |
 | Telemetry egress / blast radius | Data leakage and impact radius stay within limits; kill switch works |
 
-# References
+## Strategy, Architecture, and Evaluation
+
+### 1. Strategy
+The core strategy is defense in depth. Security must not depend on any single model behavior, prompt rule, or approval step. Each layer should independently constrain agent behavior and reduce operational risk.
+
+### 2. Architecture
+The recommended architecture separates **agent reasoning** from **policy enforcement** and **tool execution**. The agent proposes actions, the policy engine validates them, and the sandbox executes them under bounded permissions.
+
+### 3. Evaluation
+Evaluation should be continuous, repeatable, and scenario-based. Benchmark the system before deployment, after any change, and on a recurring schedule in production-like conditions.
+
+## References
 1. https://pipelab.org/learn/ai-agent-security/
 2. https://securecontrolsframework.com/blog-posts/ai-agent-security-build-for-the-agent-that-never-gives-up
 3. https://saviynt.com/blog/defense-in-depth-ai-agents-five-layers
@@ -137,90 +145,65 @@ Because LLM agents are non-deterministic, run each task several times (k runs) a
 
 __*AI Security is not One Tool, it is a Stack.*__
 
-```
+```text
 So, purchasing one security product and calling that your AI "secure" is like
-locking the front door while leaving every window open. 
+locking the front door while leaving every window open.
 
-Real AI security is six layers deep(Current Best Thinking):
+Real AI security is six layers deep (current best thinking):
 
-𝐋𝐀𝐘𝐄𝐑 𝟏: 𝐈𝐃𝐄𝐍𝐓𝐈𝐓𝐘 𝐀𝐍𝐃 𝐀𝐂𝐂𝐄𝐒𝐒 authorization
+LAYER 1: IDENTITY AND ACCESS
 Purpose: Control who can access AI systems, models, and data.
-What it includes: Model APIs, internal AI tools, agent-level permissions.
 Key controls:
 - Role-based and attribute-based access
 - Zero-trust architecture (ZTA)
 - API authentication
 
-Rationale:
-No identity layer means anyone or any agent can reach your models.
-
-𝐋𝐀𝐘𝐄𝐑 𝟐: 𝐃𝐀𝐓𝐀 𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍
+LAYER 2: DATA PROTECTION
 Purpose: Safeguard sensitive organizational data before it is used by AI models.
-What it protects: Personally identifiable information, financial records, internal business data.
 Key controls:
 - Data masking
 - Tokenization
-- Encryption (in transit and at rest)
+- Encryption in transit and at rest
 
-𝐋𝐀𝐘𝐄𝐑 𝟑: 𝐏𝐑𝐎𝐌𝐏𝐓 𝐀𝐍𝐃 𝐈𝐍𝐏𝐔𝐓 𝐒𝐄𝐂𝐔𝐑𝐈𝐓𝐘
+LAYER 3: PROMPT AND INPUT SECURITY
 Purpose: Defend AI models against malicious or manipulated inputs.
-Risks handled: Prompt injection attacks, data leakage through prompts, jailbreak attempts.
 Key controls:
 - Input validation
 - Prompt filtering
 - Policy enforcement
 - Rate limiting
 
-Rationale:
-This is the layer most teams skip and where most AI-specific attacks happen.
-
-𝐋𝐀𝐘𝐄𝐑 𝟒: 𝐆𝐎𝐕𝐄𝐑𝐍𝐀𝐍𝐂𝐄 𝐀𝐍𝐃 𝐂𝐎𝐌𝐏𝐋𝐈𝐀𝐍𝐂𝐄
+LAYER 4: GOVERNANCE AND COMPLIANCE
 Purpose: Ensure AI systems comply with regulations and internal policies.
-Framework coverage: GDPR, EU AI Act, ISO 42001.
 Key controls:
 - Audit logging
 - Risk classification
 - Decision traceability
 - Policy enforcement
 
-𝐋𝐀𝐘𝐄𝐑 𝟓: 𝐎𝐔𝐓𝐏𝐔𝐓 𝐕𝐀𝐋𝐈𝐃𝐀𝐓𝐈𝐎𝐍
+LAYER 5: OUTPUT VALIDATION
 Purpose: Verify AI-generated responses before they are used or acted upon.
-Risks addressed: Hallucinated outputs, compliance violations, unsafe or harmful responses.
 Key controls:
-- Fact-checking mechanisms
+- Fact-checking
 - Policy validation
 - Output moderation
 
-𝐋𝐀𝐘𝐄𝐑 𝟔: 𝐌𝐎𝐍𝐈𝐓𝐎𝐑𝐈𝐍𝐆 𝐀𝐍𝐃 𝐎𝐁𝐒𝐄𝐑𝐕𝐀𝐁𝐈𝐋𝐈𝐓𝐘
-Purpose: Continuously track AI system behavior in production environments.
-What it monitors: Usage patterns, response accuracy, model drift, latency.
+LAYER 6: MONITORING AND OBSERVABILITY
+Purpose: Continuously track AI system behavior in production.
 Key controls:
 - Behavior tracking
 - Audit logs
 - Performance monitoring
 
-𝐖𝐇𝐄𝐑𝐄 𝐓𝐄𝐀𝐌𝐒 𝐆𝐎 𝐖𝐑𝐎𝐍𝐆
-They invest heavily in Layer 1 (identity and access) and ignore Layers 3 and 5 (prompt security and output validation). 
-The result is a system that authenticates users perfectly but lets prompt injections and hallucinated outputs through unchecked.
-
-THE PRINCIPLE:
-- AI security is a stack, not a tool. 
-- Six layers, each protecting a different attack surface. 
-- Defence in depth across each layer for every agent access.
-- Predictive and prompt threat measuring or assessing.
-- Miss one and the others can not compensate.
-
-𝐇𝐨𝐰 𝐦𝐚𝐧𝐲 𝐨𝐟 𝐭𝐡𝐞𝐬𝐞 𝐬𝐢𝐱 𝐥𝐚𝐲𝐞𝐫𝐬 𝐝𝐨𝐞𝐬 𝐲𝐨𝐮𝐫 𝐀𝐈 𝐬𝐲𝐬𝐭𝐞𝐦 𝐜𝐮𝐫𝐫𝐞𝐧𝐭𝐥𝐲 𝐜𝐨𝐯𝐞𝐫?
-
+The principle:
+- AI security is a stack, not a tool.
+- Each layer protects a different attack surface.
+- Missing one layer weakens the whole system.
 ```
----
 
-__*Disclaimer*__: All opinions are based on my analysis and thoughts regarding the new AI Policy and strict adoption before giving access to AI Infrastructure or AI Domain of RAN node or Core network. Each layer of stack needs to be hardening and a proper sanitization before allowing full and/or partial access.
+## `agent_shield` – reference implementation (Python)
 
-# `agent_shield` – reference implementation (Python)
-
-A reusable runtime security layer that sits between an AI agent and its tools. Layer design is informed by the
-paper *Securing Agentic AI Systems – A Multilayer Security Framework* (`2512.18043v1.pdf`).
+A reusable runtime security layer that sits between an AI agent and its tools. Layer design is informed by the paper *Securing Agentic AI Systems – A Multilayer Security Framework* (`2512.18043v1.pdf`).
 
 | Layer | Module | Protects against |
 |---|---|---|
@@ -232,15 +215,12 @@ paper *Securing Agentic AI Systems – A Multilayer Security Framework* (`2512.1
 | L6 | `audit.py` | Tamper-evident hash-chained JSONL audit log (`AuditLog.verify`) |
 | L7 | `killswitch.py` | Per-agent quarantine and global halt |
 
-`shield.py` orchestrates the layers: `Shield.execute(ToolCall(...))` raises `SecurityError` when blocked.
-Policies and thresholds live in `src/agent_shield/policies/default.yaml` (`limits`: `calls_per_minute`, `max_same_call_repeats`,
-`max_calls_per_task`, `max_cost_per_task`, `max_denials`, `drift_min_baseline`).
+`shield.py` orchestrates the layers: `Shield.execute(ToolCall(...))` raises `SecurityError` when blocked. Policies and thresholds live in `src/agent_shield/policies/default.yaml`.
 
-```
+```bash
 pip install -e ".[dev]"
 pytest
 python examples/demo.py
 ```
 
-**Limitations:** regex injection detection and frequency-based drift detection are baselines; for production add an
-ML classifier, statistical anomaly detection, and sandboxed tool execution.
+**Limitations:** regex injection detection and frequency-based drift detection are baselines; for production add an ML classifier, statistical anomaly detection, and sandboxed tool execution.
