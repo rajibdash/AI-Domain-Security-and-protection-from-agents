@@ -1,4 +1,5 @@
-# AI-Domain-Security-and-protection-from-agents (__*work in progress*__)
+# AI Domain Security and protection from rogue agents (__*work in progress*__)
+* AI Domain is new block and would be considered inside 5G Core or 6G Core as an evolutionary approach for agents indirect access to PS in stead of AI agents deeply integrated into CN procedures or PS Domain proceduers - avoiding a radical or revolutionary approach i.e., trying to avoid tightly coupling between AI agent and Core Network proceduer. This approach is for threat and security reasons to avoid attacks as agent can mischievous (or rogue) in behaviour even if full guardrails supported for AI security.
 
 ## Overview
 To secure AI agents operating within RAN, TN, and Core Network (5G/6G) domains, we cannot rely on traditional static firewalls or basic LLM text-alignment guardrails.
