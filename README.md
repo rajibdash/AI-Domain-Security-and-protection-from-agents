@@ -212,6 +212,8 @@ Evaluation should be continuous, repeatable, and scenario-based. Benchmark the s
 2. https://securecontrolsframework.com/blog-posts/ai-agent-security-build-for-the-agent-that-never-gives-up
 3. https://saviynt.com/blog/defense-in-depth-ai-agents-five-layers
 4. https://vorlon.io/ai-security/ai-agent-security-monitoring-guide
+5. https://www.lightreading.com/6g/ericsson-and-nokia-battle-huawei-in-6g-core-clash-over-ai
+6. https://www.ericsson.com/en/blog/2026/9/ai-domain-6g-core-network
 
 ---
 
